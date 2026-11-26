@@ -1,5 +1,8 @@
 # Root Gitignore for App folder
 
+# Documenti operativi locali, separati dal codice applicativo.
+/Materiali operativi condivisi/
+
 # Credenziali / segreti
 **/log-solution-60007-firebase-adminsdk-*.json
 **/ID_GESTIONE.txt

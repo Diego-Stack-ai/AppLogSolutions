@@ -1,5 +1,5 @@
 # AGENTS.md â€” Regole Obbligatorie per questo Progetto
-# AppLogSolutions Web â€” G:\Il mio Drive\App
+# AppLogSolutions Web — C:\Users\Diego\OneDrive - BM SERVICE S.R.L\Documenti\Progetti\01_App e software\AppLogSolutions\WebApp
 
 Queste istruzioni sono VINCOLANTI per ogni agente che lavora su questo progetto.
 NON devono essere ignorate, aggirate o modificate senza esplicita approvazione dell'utente.
@@ -17,8 +17,8 @@ Ogni volta che vengono apportate modifiche, sia al frontend che al backend (nuov
 ### Dettaglio Logica Interna (Cosa fa lo script `bump_version.py` sotto il cofano):
 
 1. **Aggiornamento dei File Chiave (Sempre in sincrono):**
-   - `G:\Il mio Drive\App\AppLogSolutionsWeb\frontend\sw.js` (RIGA 1): Aggiorna `const CACHE_NAME = 'log-solution-vX.XX';`
-   - `G:\Il mio Drive\App\AppLogSolutionsWeb\frontend\script.js` (RIGA 7): Aggiorna `const APP_VERSION = "X.XX";`
+   - `C:\Users\Diego\OneDrive - BM SERVICE S.R.L\Documenti\Progetti\01_App e software\AppLogSolutions\WebApp\frontend\sw.js` (RIGA 1): Aggiorna `const CACHE_NAME = 'log-solution-vX.XX';`
+   - `C:\Users\Diego\OneDrive - BM SERVICE S.R.L\Documenti\Progetti\01_App e software\AppLogSolutions\WebApp\frontend\script.js` (RIGA 7): Aggiorna `const APP_VERSION = "X.XX";`
 
 2. **Allineamento Cache Busting:**
    - Aggiorna i query string `?v=X.XX` nei tag `<link>` e `<script>` di **TUTTI** i file HTML del frontend per forzare i browser a scaricare i file JS/CSS aggiornati.
@@ -49,7 +49,7 @@ Ogni volta che vengono apportate modifiche, sia al frontend che al backend (nuov
 
 ## Struttura del Progetto
 
-- App Web (Frontend + Cloud Functions): G:\Il mio Drive\App\AppLogSolutionsWeb\
+- App Web (Frontend + Cloud Functions): C:\Users\Diego\OneDrive - BM SERVICE S.R.L\Documenti\Progetti\01_App e software\AppLogSolutions\WebApp\
   - Frontend: frontend/
   - Cloud Functions (Python): functions/main.py
 - App Locale (script Python standalone): G:\Il mio Drive\AppLogSolutionLocale\dati\PROGRAMMA\
@@ -75,9 +75,9 @@ Ogni volta che vengono apportate modifiche, sia al frontend che al backend (nuov
 - TASSATIVO â€” DIVIETO SUL MULETTO: Il progetto e ambiente muletto (`log-solution-muletto`) NON DEVE MAI ESSERE TOCCATO o UTILIZZATO.
 - **HOSTING (FRONTEND):** Tassativamente VIETATO fare `firebase deploy --only hosting` verso la produzione manualmente dal terminale locale. Il deploy in produzione avviene IN AUTOMATICO tramite GitHub Actions quando si effettua il `git push origin main`. L'agente deve limitarsi a unire le modifiche su `main` e fare il push. 
 - **FUNCTIONS (BACKEND):** Il deploy delle Cloud Functions si esegue dal terminale locale, ma **TASSATIVAMENTE** specificando sempre il progetto di destinazione: ``--project log-solution-60007` (per l'ufficiale, solo dopo approvazione).
-- Una sola funzione: `firebase deploy --only functions:nome_funzione --project [NOME_PROGETTO]` (eseguire sempre dalla cartella G:\Il mio Drive\App\AppLogSolutionsWeb).
+- Una sola funzione: `firebase deploy --only functions:nome_funzione --project [NOME_PROGETTO]` (eseguire sempre dalla cartella C:\Users\Diego\OneDrive - BM SERVICE S.R.L\Documenti\Progetti\01_App e software\AppLogSolutions\WebApp).
 - NON eseguire mai `firebase deploy` totale senza `--only`.
-- **GESTIONE VERSIONI (BUMP):** Prima di qualsiasi deploy (prima di ogni push verso GitHub per la produzione), è **TASSATIVO** eseguire lo script `python bump_version.py` dalla cartella **radice** `G:\Il mio Drive\App\AppLogSolutionsWeb` (NON dentro frontend/). Lo script legge la versione da script.js, la incrementa, aggiorna sw.js, script.js e tutti i file HTML con fallback encoding cp1252 per i file non-UTF8.
+- **GESTIONE VERSIONI (BUMP):** Prima di qualsiasi deploy (prima di ogni push verso GitHub per la produzione), è **TASSATIVO** eseguire lo script `python bump_version.py` dalla cartella **radice** `C:\Users\Diego\OneDrive - BM SERVICE S.R.L\Documenti\Progetti\01_App e software\AppLogSolutions\WebApp` (NON dentro frontend/). Lo script legge la versione da script.js, la incrementa, aggiorna sw.js, script.js e tutti i file HTML con fallback encoding cp1252 per i file non-UTF8.
 - **COMUNICAZIONE ALL'UTENTE:** Al termine di un deploy manuale o di un bump, l'agente DEVE dichiarare in modo cristallino all'utente su quale ambiente ha operato (Produzione) e quale versione esatta ha calcolato lo script, ricordando all'utente di fare un refresh forzato (`Ctrl + F5`) se la cache del browser dovesse mostrare ancora il vecchio numero.
 ---
 
@@ -114,8 +114,8 @@ L'infrastruttura aziendale prevede l'istituzione e la manutenzione di un sistema
 ## VINCOLO OPERATIVO UI E DESIGN SYSTEM
 
 Da questo momento, ogni modifica o creazione UI deve rispettare tassativamente:
-- `G:\Il mio Drive\App\AppLogSolutionsWeb\frontend\docs\design-system.md`
-- `G:\Il mio Drive\App\AppLogSolutionsWeb\frontend\docs\design-system.json`
+- `C:\Users\Diego\OneDrive - BM SERVICE S.R.L\Documenti\Progetti\01_App e software\AppLogSolutions\WebApp\frontend\docs\design-system.md`
+- `C:\Users\Diego\OneDrive - BM SERVICE S.R.L\Documenti\Progetti\01_App e software\AppLogSolutions\WebApp\frontend\docs\design-system.json`
 
 **Ãˆ SEVERAMENTE VIETATO:**
 - Creare nuove classi CSS non presenti nel sistema.
