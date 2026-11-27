@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Gestione Anomalie - Log Solution</title>
-    <link rel="stylesheet" href="styles.css?v=6.410">
+    <link rel="stylesheet" href="styles.css?v=6.413">
     <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet">
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
     <meta name="theme-color" content="#4f46e5">
@@ -100,12 +100,13 @@
 
     </div>
 
-    <script src="script.js?v=6.410"></script>
-    <script type="module" src="firebase-auth-sync.js?v=6.410"></script>
+    <script src="script.js?v=6.413"></script>
+    <script type="module" src="firebase-auth-sync.js?v=6.413"></script>
     <script type="module">
         const activeTenant = localStorage.getItem('activeTenant') || 'DNR';
 
         import { db } from "./core/firebase-init.js";
+        import { appendGoogleMapsScript } from "./core/google-maps-loader.js";
         import { getFirestore, collection, onSnapshot, doc, setDoc, deleteDoc, query, where, getDocs, writeBatch } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
         import { firebaseConfig } from "./firebase-config.js";
 
@@ -731,32 +732,27 @@
 
         let mapsLoadedPromise = null;
         function caricaGoogleMaps(callback) {
-            if (window.google && window.google.maps && window.google.maps.Map) {
+            if (window.google?.maps?.Map) {
                 if (callback) callback();
                 return;
             }
-            if (mapsLoadedPromise) {
-                mapsLoadedPromise.then(callback);
-                return;
+            if (!mapsLoadedPromise) {
+                mapsLoadedPromise = new Promise((resolve, reject) => {
+                    window.initGeolocGoogleMaps = resolve;
+                    appendGoogleMapsScript({
+                        callback: "initGeolocGoogleMaps",
+                        libraries: "places,geometry"
+                    }).catch((error) => {
+                        console.error("Errore caricamento Google Maps:", error);
+                        Swal.fire("Errore", "Impossibile caricare le mappe di Google. Controlla la connessione o la configurazione.", "error");
+                        reject(error);
+                    });
+                });
             }
-            mapsLoadedPromise = new Promise((resolve) => {
-                window.initGeolocGoogleMaps = () => {
-                    resolve();
-                };
-                const GOOGLE_MAPS_API_KEY = "AIzaSyAHQ3HjuEEIS8bn5KMh6N3UoM6kZ2MYGL4";
-                const script = document.createElement('script');
-                script.src = `https://maps.googleapis.com/maps/api/js?key=${GOOGLE_MAPS_API_KEY}&libraries=places,geometry&callback=initGeolocGoogleMaps&v=weekly&loading=async`;
-                script.async = true;
-                script.defer = true;
-                script.onerror = (err) => {
-                    console.error("Errore caricamento Google Maps:", err);
-                    Swal.fire("Errore", "Impossibile caricare le mappe di Google. Controlla la connessione internet.", "error");
-                };
-                document.head.appendChild(script);
-            });
-            mapsLoadedPromise.then(callback);
+            mapsLoadedPromise.then(() => {
+                if (callback) callback();
+            }).catch(() => {});
         }
-
         const PROVINCE_MAP_JS = {
             'VR': 'VERONA', 'VI': 'VICENZA', 'PD': 'PADOVA', 'VE': 'VENEZIA', 'TV': 'TREVISO', 'BL': 'BELLUNO', 'RO': 'ROVIGO',
             'BS': 'BRESCIA', 'BG': 'BERGAMO', 'MN': 'MANTOVA', 'CR': 'CREMONA', 'MI': 'MILANO', 'MB': 'MONZA E BRIANZA', 

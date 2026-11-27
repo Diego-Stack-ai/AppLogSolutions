@@ -582,6 +582,23 @@ def core_chiudi_giornata(uid):
     }
 
 
+@https_fn.on_call(region="europe-west1", memory=options.MemoryOption.MB_256, timeout_sec=30)
+def get_google_maps_browser_config(req: https_fn.CallableRequest) -> dict:
+    """Restituisce a utenti autenticati la chiave web limitata ai domini autorizzati."""
+    if not req.auth:
+        raise https_fn.HttpsError(
+            code=https_fn.FunctionsErrorCode.UNAUTHENTICATED,
+            message="Utente non autenticato."
+        )
+    browser_api_key = os.environ.get("GOOGLE_MAPS_BROWSER_API_KEY", "").strip()
+    if not browser_api_key or browser_api_key == GOOGLE_MAPS_API_KEY.strip():
+        raise https_fn.HttpsError(
+            code=https_fn.FunctionsErrorCode.FAILED_PRECONDITION,
+            message="Configurazione Google Maps non disponibile."
+        )
+    return {"apiKey": browser_api_key}
+
+
 @https_fn.on_call()
 def admin_reset_password(req: https_fn.CallableRequest) -> dict:
     """

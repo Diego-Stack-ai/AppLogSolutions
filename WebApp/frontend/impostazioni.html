@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Impostazioni - Log Solution</title>
-    <link rel="stylesheet" href="styles.css?v=6.411">
+    <link rel="stylesheet" href="styles.css?v=6.413">
     <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet">
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 
@@ -419,7 +419,7 @@
                     <div><label style="font-size: 11px; font-weight: 700;">Limite Peso (Pat. C) kg</label><input type="number" step="1" min="0" id="cattelLimPesoC" style="width:100%; margin-top:4px;" placeholder="0 = nessun limite"></div>
                     
                     <div style="grid-column: 1 / -1; margin-top: 8px; border-top: 1px solid #cbd5e1; padding-top: 8px;"><label style="font-size: 12px; font-weight: bold; color: #047857;">🔑 Credenziali Portale (es. InTime)</label></div>
-                    <div><label style="font-size: 11px; font-weight: 700;">Username Portale</label><input type="text" id="cattelUsername" style="width:100%; margin-top:4px;" placeholder="cattel.somma"></div>
+                    <div><label style="font-size: 11px; font-weight: 700;">Username Portale</label><input type="text" id="cattelUsername" style="width:100%; margin-top:4px;" placeholder="Username portale"></div>
                     <div><label style="font-size: 11px; font-weight: 700;">Password Portale</label><input type="text" id="cattelPassword" style="width:100%; margin-top:4px;" placeholder="Password"></div>
                     <div style="grid-column: 1 / -1; margin-top: 8px;"><label style="font-size: 11px; font-weight: 700;">URL Portale Login</label><input type="text" id="cattelUrl" style="width:100%; margin-top:4px;" placeholder="https://intime.lac-consulting.eu/webClient/login.xhtml"></div>
                 </div>
@@ -1430,8 +1430,8 @@
         }
     });
 </script>
-    <script src="script.js?v=6.411"></script>
-    <script type="module" src="firebase-auth-sync.js?v=6.411"></script>
+    <script src="script.js?v=6.413"></script>
+    <script type="module" src="firebase-auth-sync.js?v=6.413"></script>
 
     <script type="module">
     // ─── GESTIONE CLIENTI & VIAGGI (PROGETTI) — modulo autonomo ─────────────
@@ -2462,8 +2462,8 @@ const functions = getFunctions(app, "europe-west1");
     
     // ─── CODICE JS GESTIONE DIAGNOSTICA OFFLINE ──────────────────────────────
     try {
-        const { connectivityService } = await import("./core/connectivity-service.js?v=6.411");
-        const { syncManager } = await import("./core/sync-manager.js?v=6.411");
+        const { connectivityService } = await import("./core/connectivity-service.js?v=6.413");
+        const { syncManager } = await import("./core/sync-manager.js?v=6.413");
 
         const elStato = document.getElementById("diagStatoConnessione");
         const elCoda = document.getElementById("diagElementiCoda");
